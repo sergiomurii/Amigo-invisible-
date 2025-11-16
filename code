@@ -1,0 +1,53 @@
+
+import java.util.*;
+
+public class invisiblefriend {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("¿Cuántos amigos entran en el juego?");
+        int n = sc.nextInt();
+        sc.nextLine(); // limpiar buffer
+
+        List<String> amigos = new ArrayList<>();
+
+        // Pedir nombres sin repetir
+        for (int i = 0; i < n; i++) {
+            String nombre;
+            while (true) {
+                System.out.println("Introduce el nombre del amigo " + (i + 1) + ":");
+                nombre = sc.nextLine();
+
+                if (!amigos.contains(nombre)) {
+                    amigos.add(nombre);
+                    break;
+                } else {
+                    System.out.println("Ese nombre ya existe. Introduce otro.");
+                }
+            }
+        }
+
+        // Copiamos la lista para mezclar
+        List<String> asignados = new ArrayList<>(amigos);
+
+        // Mezclar hasta que nadie se asigne a sí mismo
+        boolean valido = false;
+        while (!valido) {
+            Collections.shuffle(asignados);
+            valido = true;
+
+            for (int i = 0; i < n; i++) {
+                if (amigos.get(i).equals(asignados.get(i))) {
+                    valido = false;
+                    break;
+                }
+            }
+        }
+
+        // Mostrar resultados
+        System.out.println("\nLas parejas obtenidas son:");
+        for (int i = 0; i < n; i++) {
+            System.out.println(amigos.get(i) + " -> " + asignados.get(i));
+        }
+    }
+}
